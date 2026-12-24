@@ -4,21 +4,14 @@
   "version": "1.0.0",
   "author": "Stefano Verna <s.verna@datocms.com>",
   "dependencies": {
-    "dotenv": "^8.1.0",
-    "gatsby": "^2.20.0",
-    "gatsby-image": "^2.2.34",
-    "gatsby-plugin-react-helmet": "^3.1.16",
-    "gatsby-plugin-sass": "^2.1.24",
-    "gatsby-source-datocms": "^2.2.0",
-    "gatsby-source-filesystem": "^2.1.40",
-    "gatsby-transformer-remark": "^2.6.39",
-    "sass": "1.23.0",
-    "react": "^16.10.2",
-    "react-dom": "^16.10.2",
-    "react-helmet": "^5.2.0",
-    "react-masonry-component": "^6.2.1",
-    "react-slick": "^0.25.2",
-    "slick-carousel": "^1.8.1"
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "markdown-it": "15.2.1",
+    "@datocms/cda-client": "0.3.2",
+    "react-slick": "0.31.0",
+    "slick-carousel": "1.8.1",
+    "sass": "1.93.3",
+    "masonry-layout": "4.2.2"
   },
   "keywords": [
     "gatsby"
@@ -26,11 +19,18 @@
   "license": "MIT",
   "main": "n/a",
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --trailing-comma es5 --no-semi --single-quote --write \"src/**/*.js\""
+    "build": "node build.mjs",
+    "develop": "node build.mjs --serve",
+    "start": "npm run develop",
+    "serve": "node build.mjs --serve-only",
+    "format": "prettier --trailing-comma es5 --no-semi --single-quote --write \"src/**/*.js\"",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
-    "prettier": "^1.17.0"
+    "esbuild": "0.28.2",
+    "prettier": "3.6.2"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

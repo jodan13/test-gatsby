@@ -1,80 +1,35 @@
-/* eslint-disable jsx-a11y/anchor-has-content, jsx-a11y/anchor-is-valid*/
+import React, { useState } from "react"
 
-import React, { useState } from "react";
-import PropTypes from "prop-types";
-import { Link } from "gatsby";
-import { StaticQuery, graphql } from "gatsby";
-import { HelmetDatoCms } from "gatsby-source-datocms";
-
-import "../styles/index.sass";
-
-const TemplateWrapper = ({ children }) => {
-  const [showMenu, setShowMenu] = useState(false);
+export default function Layout({ site, home, profiles, children }) {
+  const [showMenu, setShowMenu] = useState(false)
   return (
-    <StaticQuery
-      query={graphql`
-        query LayoutQuery {
-          datoCmsSite {
-            globalSeo {
-              siteName
-            }
-            faviconMetaTags {
-              ...GatsbyDatoCmsFaviconMetaTags
-            }
-          }
-          datoCmsHome {
-            seoMetaTags {
-              ...GatsbyDatoCmsSeoMetaTags
-            }
-            introTextNode {
-              childMarkdownRemark {
-                html
-              }
-            }
-            copyright
-          }
-          allDatoCmsSocialProfile(sort: { fields: [position], order: ASC }) {
-            edges {
-              node {
-                profileType
-                url
-              }
-            }
-          }
-        }
-      `}
-      render={data => (
         <div className={`container ${showMenu ? "is-open" : ""}`}>
-          <HelmetDatoCms
-            favicon={data.datoCmsSite.faviconMetaTags}
-            seo={data.datoCmsHome.seoMetaTags}
-          />
           <div className="container__sidebar">
             <div className="sidebar">
               <h6 className="sidebar__title">
-                <Link to="/">{data.datoCmsSite.globalSeo.siteName}</Link>
+                <a href="/">{site.globalSeo.siteName}</a>
               </h6>
               <div
                 className="sidebar__intro"
                 dangerouslySetInnerHTML={{
                   __html:
-                    data.datoCmsHome.introTextNode.childMarkdownRemark.html
+                    home.intro
                 }}
               />
               <ul className="sidebar__menu">
                 <li>
-                  <Link to="/">Home</Link>
+                  <a href="/">Home</a>
                 </li>
                 <li>
-                  <Link to="/about">About</Link>
+                  <a href="/about">About</a>
                 </li>
               </ul>
               <p className="sidebar__social">
-                {data.allDatoCmsSocialProfile.edges.map(({ node: profile }) => (
+                {profiles.map((profile) => (
                   <a
                     key={profile.profileType}
                     href={profile.url}
-                    target="blank"
+                    target="_blank" rel="noopener noreferrer"
                     className={`social social--${profile.profileType.toLowerCase()}`}
                   >
                     {" "}
@@ -82,7 +37,7 @@ const TemplateWrapper = ({ children }) => {
                 ))}
               </p>
               <div className="sidebar__copyright">
-                {data.datoCmsHome.copyright}
+                {home.copyright}
               </div>
             </div>
           </div>
@@ -91,28 +46,19 @@ const TemplateWrapper = ({ children }) => {
               <div className="mobile-header">
                 <div className="mobile-header__menu">
                   <button
-                    onClick={e => {
+                    aria-label="Menu" aria-expanded={showMenu} onClick={e => {
                       e.preventDefault();
                       setShowMenu(!showMenu);
                     }}
                   />
                 </div>
                 <div className="mobile-header__logo">
-                  <Link to="/">{data.datoCmsSite.globalSeo.siteName}</Link>
+                  <a href="/">{site.globalSeo.siteName}</a>
                 </div>
               </div>
             </div>
             {children}
           </div>
         </div>
-      )}
-    />
-  );
-};
-
-TemplateWrapper.propTypes = {
-  children: PropTypes.object
-};
-
-export default TemplateWrapper;
-/* eslint-enable jsx-a11y/anchor-has-content, jsx-a11y/anchor-is-valid*/
+  )
+}
