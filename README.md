@@ -1,3 +1,18 @@
+# Local build with React and esbuild
+
+Use Node.js 24 and Yarn Classic where applicable. The build replaces the generated public directory. The preview listens on loopback only. Rebuild after edits.
+
+```sh
+yarn install --frozen-lockfile --ignore-scripts
+npm run build -- --fixture
+npm test
+npm run serve
+```
+
+The fixture is for local checks only. For real content use `npm run build` with DATO_API_TOKEN set securely in the build environment. Validate the GraphQL schema before publishing.
+
+## Original Gatsby starter documentation (historical)
+
 # Gatsby Portfolio Website
 
 This repo contains a static website written with [GatsbyJS](https://www.gatsbyjs.org/), integrated with content coming from [DatoCMS](https://www.datocms.com).
